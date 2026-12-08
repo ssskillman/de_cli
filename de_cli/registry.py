@@ -727,6 +727,21 @@ TOOLS: tuple[Tool, ...] = (
         aliases=("cr-live",),
     ),
     Tool(
+        name="chrome-tabs",
+        description=(
+            "Organize open macOS Chrome tabs. Scans non-incognito windows, "
+            "groups by site, and can close, save, or reopen tabs. "
+            "Uses a local caption cache and does not call the network."
+        ),
+        menu_summary="Chrome tab organizer",
+        argv=(
+            "python3",
+            str(Path.home() / "chrome-tab-organizer" / "chrome-tabs.py"),
+        ),
+        category="personal",
+        aliases=("chrome", "tabs"),
+    ),
+    Tool(
         name="sf-opp-query",
         description="SF CLI Opportunity formula SOQL (human / csv / json; optional --pin)",
         menu_summary="Opportunity formula SOQL via SF CLI (human / csv / json)",

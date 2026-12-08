@@ -100,7 +100,8 @@ MENU_GROUPS: tuple[tuple[str, str, str], ...] = (
             "scheduler, booking script, defaults, last run, sleep, and live processes. "
             "Court Reserve Normal Schedule runs the live 7:45 AM booking. "
             "Court Reserve Next Launch prints when that job fires next. "
-            "Court Reserve Live Status shows the scheduler, any booking process, and the last log lines."
+            "Court Reserve Live Status shows the scheduler, any booking process, and the last log lines. "
+            "Chrome tab organizer runs chrome-tabs.py against the open Chrome windows."
         ),
     ),
 )
