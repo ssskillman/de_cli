@@ -173,6 +173,18 @@ TOOLS: tuple[Tool, ...] = (
         aliases=("territory-planner-auth", "gcloud-territory"),
     ),
     Tool(
+        name="gcloud-auth-application-default",
+        description=(
+            "Refresh gcloud Application Default Credentials. Login opens a browser. "
+            "Use this so localhost and GCP Salesforce to NetSuite contract sync "
+            "logs stay aligned in the Cloud Run ledger."
+        ),
+        menu_summary="Gcloud ADC login for SFDC→NetSuite sync logs",
+        argv=("gcloud", "auth", "application-default", "login"),
+        category="bi_apps",
+        aliases=("gcloud-adc", "adc-login"),
+    ),
+    Tool(
         name="customer-health-score",
         description=(
             "Snowflake customer_health_score → SFDC Account.Customer_Health_Score__c "

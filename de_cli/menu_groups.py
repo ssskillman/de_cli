@@ -55,7 +55,9 @@ MENU_GROUPS: tuple[tuple[str, str, str], ...] = (
         (
             "skillman-iterable/bi_applications: DE Daily Pulse (dry-run or smoke post "
             "to #daily_pulse_est). Uses scripts/run-local.sh and repo .env layers. "
-            "Gcloud Auth for Territory Planner signs in and prints the UAT Cloud Run revision."
+            "Gcloud Auth for Territory Planner signs in and prints the UAT Cloud Run revision. "
+            "Gcloud ADC login refreshes Application Default Credentials so localhost and "
+            "GCP Salesforce to NetSuite contract sync logs stay aligned."
         ),
     ),
     (
