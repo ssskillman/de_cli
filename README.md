@@ -41,6 +41,11 @@ de which fivetran
 
 After any tool finishes, `de` asks **Return to de menu? [Y/n]** (Enter = yes).
 
+On macOS, `de daily-pulse-smoke-est` starts the local Sigma snapshot publisher
+and waits up to two minutes before running the pulse. Make sure `gcloud auth login`
+is current and approve Snowflake SSO if prompted. If the refresh fails, the smoke
+test warns and continues; it can still show the last published snapshot.
+
 Launching `de` prints an ANSI Compact “Iterable DE / -shawn” splash before the menu / command.
 
 ## Registry: CLI **or** script

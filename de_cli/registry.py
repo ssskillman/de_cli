@@ -149,9 +149,10 @@ TOOLS: tuple[Tool, ...] = (
         name="daily-pulse-smoke-est",
         description=(
             "DE Daily Pulse smoke: collect + post to #daily_pulse_est "
-            "(config/de.personal.yaml when present). No args = --hours 24."
+            "(config/de.personal.yaml when present). On macOS, refresh Sigma first. "
+            "No args = --hours 24."
         ),
-        menu_summary="Post DE digest to #daily_pulse_est (smoke, 24h)",
+        menu_summary="Refresh Sigma, then post to #daily_pulse_est (smoke, 24h)",
         menu_hint="Needs SLACK_BOT_TOKEN in bi-applications .env",
         script="scripts/run-local.sh",
         root="bi_applications",
