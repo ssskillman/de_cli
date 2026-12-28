@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
+import time
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -42,6 +44,42 @@ console = Console(stderr=True)
 
 # Child tools (e.g. sf-opp-query) exit with this to jump straight to the de menu.
 RETURN_TO_MENU_CODE = 10
+
+
+def _refresh_sigma_snapshot() -> None:
+    """Wait for the local publisher before letting the smoke test read GCS."""
+    target = f"gui/{os.getuid()}/com.shawn.daily-pulse-sigma-publish"
+    launchctl = "/bin/launchctl"
+    console.print("Refreshing Sigma licenses. Approve Snowflake SSO if prompted.")
+    deadline = time.monotonic() + 120
+    try:
+        subprocess.run(
+            [launchctl, "kickstart", "-kp", target],
+            check=True,
+            capture_output=True,
+            timeout=10,
+        )
+        while (remaining := deadline - time.monotonic()) > 0:
+            status = subprocess.run(
+                [launchctl, "print", target],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=min(5, remaining),
+            ).stdout
+            if re.search(r"^\tstate = not running$", status, re.MULTILINE):
+                if re.search(r"^\tlast exit code = 0$", status, re.MULTILINE):
+                    console.print("Sigma snapshot published.")
+                    return
+                break
+            time.sleep(min(2, max(0, deadline - time.monotonic())))
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+    console.print(
+        "[yellow]Sigma refresh did not complete successfully. The smoke test may "
+        "use an older snapshot. Check ~/Library/Logs/daily-pulse-sigma-publish.log.[/yellow]"
+    )
 
 
 def run_tool(tool: Tool, args: Sequence[str] | None = None) -> int:
@@ -163,6 +201,16 @@ def run_tool(tool: Tool, args: Sequence[str] | None = None) -> int:
     if cwd is not None and not cwd.is_dir():
         console.print(f"[red]ERROR:[/red] cwd does not exist: {cwd}")
         return 1
+
+    if (
+        tool.name == "daily-pulse-smoke-est"
+        and sys.platform == "darwin"
+        and "--smoke-est" in forwarded
+        and {"-h", "--help", "--dry-run", "--send-slack", "--run-gcp-job"}.isdisjoint(
+            forwarded
+        )
+    ):
+        _refresh_sigma_snapshot()
 
     try:
         return int(subprocess.call(cmd, cwd=str(cwd) if cwd else None))
